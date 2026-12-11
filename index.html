@@ -1,0 +1,2289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HavenSelect | Happiness Gardens 7-402 · Modern 2BR (Direct Owner)</title>
+  <style>
+    :root {
+      --p: 0; /* scroll progress 0..1 */
+      --bg: #faf8f5;
+      --surface: #ffffff;
+      --surface-alt: #f3f0ea;
+      --text: #1f2937;
+      --text-muted: #6b7280;
+      --accent: #0d9488;
+      --accent-soft: #ccfbf1;
+      --border: #e5e7eb;
+      --danger: #991b1b;
+      --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      overflow-x: hidden;
+      transition: background-color 0.25s linear, color 0.25s linear;
+    }
+
+    /* Subtle CRT/grain overlay that fades in with depth */
+    #atmosphere-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 90;
+      opacity: 0;
+      background:
+        radial-gradient(circle at center, transparent 45%, rgba(0, 0, 0, 0.78) 100%),
+        repeating-linear-gradient(
+          to bottom,
+          rgba(255, 255, 255, 0.015) 0px,
+          rgba(255, 255, 255, 0.015) 1px,
+          transparent 1px,
+          transparent 3px
+        );
+      transition: opacity 0.3s ease;
+    }
+
+    #flash-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 95;
+      background: #000;
+      opacity: 0;
+      transition: opacity 0.08s ease;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+    }
+
+    .nav-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: 0.02em;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px rgba(13, 148, 136, 0.15);
+      transition: background-color 0.3s, box-shadow 0.3s;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .nav-links a {
+      color: inherit;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .audio-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .audio-btn:hover {
+      border-color: var(--accent);
+    }
+
+    /* Main Container */
+    main {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 28px 20px 120px;
+    }
+
+    section {
+      margin-bottom: 56px;
+      position: relative;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px;
+      box-shadow: var(--shadow);
+      transition: background-color 0.35s ease, border-color 0.35s ease, transform 0.2s ease;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .badge.neutral {
+      background: var(--surface-alt);
+      color: var(--text-muted);
+    }
+
+    h1 {
+      font-size: clamp(1.5rem, 3vw, 2.1rem);
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-size: 1.28rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .price {
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .price span {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    /* Interactive Room Canvas Viewer */
+    .gallery-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .tab-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tab-btn, .action-btn {
+      padding: 7px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .action-btn:hover, .tab-btn:hover:not(.active) {
+      border-color: var(--accent);
+    }
+
+    .canvas-wrap {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #18181b;
+      aspect-ratio: 16 / 9;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .cam-hud {
+      position: absolute;
+      top: 12px;
+      left: 14px;
+      right: 14px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: rgba(255, 255, 255, 0.82);
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
+      pointer-events: none;
+    }
+
+    .room-caption {
+      margin-top: 12px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Specs Grid */
+    .specs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .spec-box {
+      padding: 14px;
+      border-radius: 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+    }
+
+    .spec-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .spec-val {
+      font-size: 1.08rem;
+      font-weight: 700;
+    }
+
+    /* Quiz / Preference Widget */
+    .quiz-q {
+      margin-bottom: 18px;
+    }
+
+    .quiz-q p {
+      font-weight: 600;
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+    }
+
+    .quiz-opts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .opt-btn {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .opt-btn.selected {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .quiz-feedback {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--surface-alt);
+      font-size: 0.9rem;
+      color: var(--accent);
+      display: none;
+    }
+
+    /* Interactive Floor Plan */
+    .floorplan-container {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 780px) {
+      .floorplan-container {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+
+    .blueprint {
+      position: relative;
+      background: var(--surface-alt);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      min-height: 310px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.35fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 6px;
+      transition: all 0.3s ease;
+    }
+
+    .bp-room {
+      border: 1.5px dashed rgba(107, 114, 128, 0.45);
+      border-radius: 6px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      cursor: pointer;
+      font-size: 0.84rem;
+      transition: all 0.2s ease;
+      position: relative;
+      user-select: none;
+    }
+
+    .bp-room:hover {
+      background: rgba(13, 148, 136, 0.08);
+      border-color: var(--accent);
+    }
+
+    .bp-room.active {
+      background: rgba(13, 148, 136, 0.14);
+      border-style: solid;
+      border-color: var(--accent);
+    }
+
+    .bp-living { grid-column: 1; grid-row: 1 / span 2; }
+    .bp-void {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      background: repeating-linear-gradient(
+        45deg,
+        rgba(0, 0, 0, 0.04),
+        rgba(0, 0, 0, 0.04) 6px,
+        transparent 6px,
+        transparent 12px
+      );
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+    .bp-master { grid-column: 3; grid-row: 1; }
+    .bp-bath { grid-column: 3; grid-row: 2; }
+
+    .bp-void.thermal {
+      background: radial-gradient(circle at center, rgba(220, 38, 38, 0.85), rgba(127, 29, 29, 0.4) 65%, transparent 100%);
+      color: #fecaca;
+      border-color: #ef4444;
+      animation: pulseHeat 1.8s infinite ease-in-out;
+    }
+
+    @keyframes pulseHeat {
+      0%, 100% { opacity: 0.78; }
+      50% { opacity: 1; }
+    }
+
+    .bp-info {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .bp-area-sum {
+      font-size: 0.85rem;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    /* Rules Checklist */
+    .rule-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .rule-item:hover {
+      border-color: var(--accent);
+    }
+
+    .rule-item input[type="checkbox"] {
+      margin-top: 4px;
+      width: 17px;
+      height: 17px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .rule-whisper {
+      font-size: 0.82rem;
+      color: #ef4444;
+      margin-top: 4px;
+      display: none;
+    }
+
+    .rule-item.checked .rule-whisper {
+      display: block;
+    }
+
+    /* Reviews */
+    .review-item {
+      padding: 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+      background: var(--surface-alt);
+    }
+
+    .review-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .hidden-reviews {
+      display: none;
+      margin-top: 12px;
+    }
+
+    .hidden-reviews.open {
+      display: block;
+    }
+
+    .review-creepy {
+      border-color: rgba(153, 27, 27, 0.5);
+      background: rgba(24, 12, 14, 0.65);
+      color: #e5e7eb;
+    }
+
+    /* Live Peephole / Flashlight CCTV */
+    .cctv-box {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #030304;
+      aspect-ratio: 16 / 9;
+      cursor: crosshair;
+    }
+
+    .cctv-rec {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #f87171;
+      font-weight: 700;
+    }
+
+    .rec-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #ef4444;
+      animation: blink 1s infinite;
+    }
+
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0.15; }
+    }
+
+    /* Ending Section */
+    .ending-card {
+      border: 1px solid rgba(185, 28, 28, 0.45);
+      background: rgba(12, 10, 12, 0.92);
+      color: #e5e7eb;
+    }
+
+    .terminal-log {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88rem;
+      background: #050507;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      padding: 16px;
+      margin: 16px 0;
+      line-height: 1.8;
+    }
+
+    .terminal-log .warn {
+      color: #f87171;
+      font-weight: 700;
+    }
+
+    .final-reveal {
+      display: none;
+      margin-top: 22px;
+      padding: 24px;
+      border-radius: 12px;
+      background: #070506;
+      border: 1px solid #7f1d1d;
+      animation: fadeInSlow 1.2s ease forwards;
+    }
+
+    .final-reveal.active {
+      display: block;
+    }
+
+    @keyframes fadeInSlow {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .btn-danger {
+      background: #7f1d1d;
+      color: #fef2f2;
+      border: 1px solid #b91c1c;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-danger:hover {
+      background: #991b1b;
+    }
+
+    /* Floating Chat Bubble */
+    #chat-widget {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 80;
+      max-width: 280px;
+    }
+
+    .chat-pill {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.3s ease;
+    }
+
+    .chat-box {
+      display: none;
+      margin-bottom: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.25);
+      font-size: 0.86rem;
+    }
+
+    .chat-box.open {
+      display: block;
+    }
+
+    .shake {
+      animation: microShake 0.32s linear;
+    }
+
+    @keyframes microShake {
+      0% { transform: translate(0, 0); }
+      25% { transform: translate(-3px, 2px); }
+      50% { transform: translate(3px, -2px); }
+      75% { transform: translate(-2px, -1px); }
+      100% { transform: translate(0, 0); }
+    }
+
+    .corrupted-note {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-left: 3px solid #ef4444;
+      background: rgba(127, 29, 29, 0.22);
+      color: #fca5a5;
+      font-size: 0.86rem;
+    }
+
+    body.truth-revealed .corrupted-note {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div id="atmosphere-overlay"></div>
+  <div id="flash-overlay"></div>
+
+  <header id="site-header">
+    <div class="nav-inner">
+      <div class="brand">
+        <span class="brand-dot" id="brand-dot"></span>
+        <span id="brand-name">HavenSelect · Direct Owner</span>
+      </div>
+      <nav class="nav-links" id="nav-links">
+        <a href="#sec-hero" data-i18n="navHero">Photos</a>
+        <a href="#sec-quiz" data-i18n="navQuiz">Tenant Fit</a>
+        <a href="#sec-floorplan" data-i18n="navFloorplan">Floor Plan</a>
+        <a href="#sec-rules" data-i18n="navRules">House Rules</a>
+        <a href="#sec-cctv" data-i18n="navCctv">Live Security</a>
+      </nav>
+      <div class="header-actions">
+        <button class="audio-btn" id="lang-toggle" type="button" title="Switch Language / 切换语言">
+          <span>🌐</span>
+          <span id="lang-label">中文</span>
+        </button>
+        <button class="audio-btn" id="audio-toggle" type="button">
+          <span id="audio-icon">🔇</span>
+          <span id="audio-label">Tour Audio</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- SECTION 1: COMPLETELY NORMAL LISTING -->
+    <section id="sec-hero">
+      <div class="card">
+        <div class="badges">
+          <span class="badge" id="badge-main">Direct Owner · No Agent Fee</span>
+          <span class="badge neutral" data-i18n="badgeAspect">Dual-Aspect Lighting</span>
+          <span class="badge neutral" data-i18n="badgeMoveIn">Move-In Ready</span>
+          <span class="badge neutral" id="badge-extra">300m to Subway</span>
+        </div>
+
+        <h1 id="hero-title">Happiness Gardens, Bldg 7, Apt 402 · Sunny 2BR</h1>
+        <p class="subtitle" id="hero-subtitle">
+          Minimalist Nordic interior with abundant natural light and residential utility rates. Well-kept by the previous tenant—all furniture and appliances stay. Available for immediate viewing and move-in.
+        </p>
+
+        <div class="corrupted-note" data-i18n="corruptedNote">
+          [DRAFT RESTORED] Welcome home. The keypad code hasn't changed, and I kept your spare key. Keep scrolling—don't rush to close this tab.
+        </div>
+
+        <div class="price-row">
+          <div class="price" id="price-text">¥ 2,600 <span>/ mo (First month free, 1-mo deposit)</span></div>
+          <div style="font-size: 0.86rem; color: var(--text-muted);" id="update-time">Status: Available · Verified Today</div>
+        </div>
+
+        <div class="gallery-controls">
+          <div class="tab-group" id="room-tabs">
+            <button class="tab-btn active" data-room="living" data-i18n="tabLiving">🛋️ Living Room</button>
+            <button class="tab-btn" data-room="master" data-i18n="tabMaster">🛏️ Master Bedroom</button>
+            <button class="tab-btn" data-room="hall" data-i18n="tabHall">🚪 Entryway Hall</button>
+          </div>
+          <button class="action-btn" id="light-toggle" type="button">💡 Simulate Night Lights</button>
+        </div>
+
+        <div class="canvas-wrap">
+          <canvas id="room-canvas" width="800" height="450"></canvas>
+          <div class="cam-hud">
+            <span id="room-hud-left">Live Preview · Natural Daylight</span>
+            <span id="room-hud-right" data-i18n="hudRight">Happiness Gardens 7-402</span>
+          </div>
+        </div>
+
+        <div class="room-caption">
+          <span id="room-desc">South-facing living room with a cozy loveseat, oak coffee table, and floor-to-ceiling windows flooded with afternoon sun.</span>
+          <span style="font-size: 0.8rem;" id="room-hint" data-i18n="roomHint">Tip: Click above to switch rooms or toggle the lights</span>
+        </div>
+
+        <div class="specs-grid">
+          <div class="spec-box">
+            <div class="spec-label" data-i18n="specAreaLabel">Gross Area</div>
+            <div class="spec-val" id="spec-area">78.0 ㎡</div>
+          </div>
+          <div class="spec-box">
+            <div class="spec-label" data-i18n="specLayoutLabel">Layout</div>
+            <div class="spec-val" data-i18n="specLayoutVal">2 Bed · 1 Living · 1 Bath</div>
+          </div>
+          <div class="spec-box">
+            <div class="spec-label" data-i18n="specFloorLabel">Floor</div>
+            <div class="spec-val" data-i18n="specFloorVal">4F / 6F</div>
+          </div>
+          <div class="spec-box">
+            <div class="spec-label" data-i18n="specLockLabel">Door Lock</div>
+            <div class="spec-val" id="spec-lock">Smart Keypad Lock</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: INTERACTIVE TENANT PROFILE QUIZ -->
+    <section id="sec-quiz">
+      <div class="card">
+        <h2 data-i18n="quizTitle">📝 Owner's Note & Tenant Lifestyle Quiz</h2>
+        <p class="subtitle" id="quiz-sub" data-i18n="quizSub">
+          I used to live here myself and hope to rent to someone tidy with a steady routine. Check your habits below to see if this place fits you:
+        </p>
+
+        <div class="quiz-q" data-q="companions">
+          <p data-i18n="q1Title">1. How many people plan to live here?</p>
+          <div class="quiz-opts">
+            <button class="opt-btn" type="button" data-val="alone" data-i18n="q1Opt1">Living Alone</button>
+            <button class="opt-btn" type="button" data-val="two" data-i18n="q1Opt2">Two Roommates / Couple</button>
+            <button class="opt-btn" type="button" data-val="family" data-i18n="q1Opt3">Family</button>
+          </div>
+        </div>
+
+        <div class="quiz-q" data-q="schedule">
+          <p data-i18n="q2Title">2. Around what time do you usually turn off the lights to sleep?</p>
+          <div class="quiz-opts">
+            <button class="opt-btn" type="button" data-val="early" data-i18n="q2Opt1">Before 23:00 (Early)</button>
+            <button class="opt-btn" type="button" data-val="late" data-i18n="q2Opt2">After 01:00 AM</button>
+            <button class="opt-btn" type="button" data-val="allnight" data-i18n="q2Opt3">Often Up All Night</button>
+          </div>
+        </div>
+
+        <div class="quiz-q" data-q="sleep">
+          <p data-i18n="q3Title">3. How lightly or deeply do you sleep?</p>
+          <div class="quiz-opts">
+            <button class="opt-btn" type="button" data-val="heavy" data-i18n="q3Opt1">Heavy sleeper, rarely wake up</button>
+            <button class="opt-btn" type="button" data-val="light" data-i18n="q3Opt2">Light sleeper, wake at any noise</button>
+          </div>
+        </div>
+
+        <div class="quiz-feedback" id="quiz-feedback"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: INTERACTIVE FLOOR PLAN WITH ANOMALY -->
+    <section id="sec-floorplan">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+          <h2 style="margin-bottom:0;" data-i18n="fpTitle">📐 Floor Plan & Measured Space</h2>
+          <button class="action-btn" id="thermal-btn" type="button">🌡️ Enable Thermal / Acoustic Scan</button>
+        </div>
+        <p class="subtitle" id="fp-sub" data-i18n="fpSub">
+          Click any area on the floor plan below to inspect dimensions and field notes.
+        </p>
+
+        <div class="floorplan-container">
+          <div class="blueprint" id="blueprint">
+            <div class="bp-room bp-living active" data-bp="living">
+              <strong data-i18n="bpLivingName">Living & Dining</strong>
+              <span>28.0 ㎡</span>
+            </div>
+            <div class="bp-room bp-void" id="bp-void" data-bp="void">
+              <span>Unmarked<br>Cavity</span>
+            </div>
+            <div class="bp-room bp-master" data-bp="master">
+              <strong data-i18n="bpMasterName">Master BR (w/ Wardrobe)</strong>
+              <span>29.6 ㎡</span>
+            </div>
+            <div class="bp-room bp-bath" data-bp="bath">
+              <strong data-i18n="bpBathName">2nd BR, Kitchen & Bath</strong>
+              <span>13.8 ㎡</span>
+            </div>
+          </div>
+
+          <div class="bp-info">
+            <div>
+              <h3 id="bp-detail-title" style="font-size:1.05rem; margin-bottom:8px;">Living & Dining (28.0 ㎡)</h3>
+              <p id="bp-detail-desc" style="font-size:0.9rem; color:var(--text-muted);">
+                Well-proportioned layout with bright south-facing floor-to-ceiling windows. The TV wall backs onto an exterior wall with solid soundproofing.
+              </p>
+              <div style="margin-top:12px;">
+                <button class="action-btn" id="knock-btn" type="button" style="display:none;" data-i18n="knockBtn">✊ Knock on This Wall to Test If It's Hollow</button>
+              </div>
+              <p id="knock-result" style="margin-top:10px; font-size:0.86rem; color:#ef4444;"></p>
+            </div>
+
+            <div class="bp-area-sum" id="bp-sum">
+              <span data-i18n-html="bpSumHeader">Listed Gross Area: <strong>78.0 ㎡</strong><br />Measured Room Total: <strong>71.4 ㎡</strong><br /></span>
+              <span id="area-diff-note">6.6 ㎡ discrepancy (typically shared walls / utility shafts)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: HOUSE RULES -->
+    <section id="sec-rules">
+      <div class="card">
+        <h2 data-i18n="rulesTitle">📋 House Rules (Please Acknowledge Each)</h2>
+        <p class="subtitle" id="rules-sub" data-i18n="rulesSub">
+          Neighbors in this older complex value peace and quiet. Please acknowledge these small rules before moving in:
+        </p>
+
+        <label class="rule-item">
+          <input type="checkbox" class="rule-check" />
+          <div>
+            <div><strong data-i18n="rule1Main">1. Take care of the appliances and sort & take your trash downstairs on schedule.</strong></div>
+            <div class="rule-whisper" data-i18n="rule1Whisper">...Though none of the last three tenants ever went downstairs much.</div>
+          </div>
+        </label>
+
+        <label class="rule-item">
+          <input type="checkbox" class="rule-check" />
+          <div>
+            <div><strong data-i18n="rule2Main">2. Please tread lightly when returning late; do not slam the security door.</strong></div>
+            <div class="rule-whisper" data-i18n="rule2Whisper">The security door can be deadbolted from the outside, and no one inside can turn the knob.</div>
+          </div>
+        </label>
+
+        <label class="rule-item">
+          <input type="checkbox" class="rule-check" />
+          <div>
+            <div><strong data-i18n="rule3Main">3. After 11:00 PM, if the master wardrobe door opens a crack by itself, do not close it.</strong></div>
+            <div class="rule-whisper" data-i18n="rule3Whisper">Every time you shut it, it pushes back open half an hour later. It just wants to check if you're asleep.</div>
+          </div>
+        </label>
+
+        <label class="rule-item">
+          <input type="checkbox" class="rule-check" />
+          <div>
+            <div><strong data-i18n="rule4Main">4. If you notice an extra pair of slippers in the entryway, do not count how many pairs there are—go straight to your room.</strong></div>
+            <div class="rule-whisper" data-i18n="rule4Whisper">Do not look down at which way the toes point. If they point inside, it just got back.</div>
+          </div>
+        </label>
+
+        <label class="rule-item">
+          <input type="checkbox" class="rule-check" />
+          <div>
+            <div><strong data-i18n="rule5Main">5. Try not to look into the bathroom mirror after 2:00 AM; steam builds up easily in old pipes and plays tricks on your eyes.</strong></div>
+            <div class="rule-whisper" data-i18n="rule5Whisper">That isn't steam. While you lean down to wash your face, it stands right behind the shower curtain.</div>
+          </div>
+        </label>
+      </div>
+    </section>
+
+    <!-- SECTION 5: TENANT REVIEWS & HIDDEN LOGS -->
+    <section id="sec-reviews">
+      <div class="card">
+        <h2 data-i18n="reviewsTitle">💬 Past Tenant Reviews</h2>
+        <p class="subtitle" data-i18n="reviewsSub">Verified feedback from previous residents of Apt 402</p>
+
+        <div class="review-item">
+          <div class="review-head">
+            <span data-i18n="rev1Author">Tenant Mr. Lin · Nov 2025</span>
+            <span>★★★★★</span>
+          </div>
+          <div data-i18n="rev1Text">Amazing natural light, super close to the subway, and the landlord is very polite. Great value for the price!</div>
+        </div>
+
+        <div class="review-item">
+          <div class="review-head">
+            <span data-i18n="rev2Author">Tenant Ms. Chen · Feb 2026</span>
+            <span>★★★★★</span>
+          </div>
+          <div data-i18n="rev2Text">The furniture is practically brand new—barely had to buy anything. Very quiet at night, great for a woman living alone.</div>
+        </div>
+
+        <button class="action-btn" id="expand-reviews-btn" type="button">📂 View Collapsed Early Move-Out Logs (3)</button>
+
+        <div class="hidden-reviews" id="hidden-reviews">
+          <div class="review-item review-creepy">
+            <div class="review-head">
+              <span data-i18n="rev3Author">Tenant Zhou** · Jun 2026 (Moved out after 9 days)</span>
+              <span style="color:#f87171;" data-i18n="rev3Tag">Moved Out</span>
+            </div>
+            <div data-i18n-html="rev3Text">
+              I locked my bedroom door from the inside, yet the next morning the key was sitting in the keyhole outside. I asked property management for hallway CCTV, and they told me the 4th-floor camera broke six months ago.
+              <br>Also, why is the master wardrobe 1.8 meters deep? Aren't normal closets 0.6 meters?
+            </div>
+          </div>
+
+          <div class="review-item review-creepy">
+            <div class="review-head">
+              <span data-i18n="rev4Author">Tenant Lu** · Sep 2026 (Lost contact after 4 days)</span>
+              <span style="color:#f87171;" data-i18n="rev4Tag">Unresolved Lease</span>
+            </div>
+            <div data-i18n="rev4Text">
+              Ordered takeout last night. The delivery driver knocked and asked, "Someone else in there with you? Somebody behind your curtains kept waving at me—I thought it was you standing there."
+              But I was in the bathroom the entire time.
+            </div>
+          </div>
+
+          <div class="review-item review-creepy">
+            <div class="review-head">
+              <span data-i18n="rev5Author">Automated System Note · Nov 2026</span>
+              <span style="color:#f87171;" data-i18n="rev5Tag">ANOMALY</span>
+            </div>
+            <div data-i18n="rev5Text">
+              [Deleted by Landlord] The previous tenant's phone is still connected to Apt 402's Wi-Fi with full signal strength. Location ping originates from inside the master bedroom wall.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: LIVE CCTV / FLASHLIGHT -->
+    <section id="sec-cctv">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+          <h2 style="margin-bottom:0;" data-i18n="cctvTitle">📷 Living Room Live Security Feed (Preview)</h2>
+          <button class="action-btn" id="flashlight-btn" type="button">🔦 Turn On Flashlight (Move cursor to illuminate)</button>
+        </div>
+        <p class="subtitle" data-i18n="cctvSub">
+          The landlord installed a smart monitoring camera in the corner of the living room. Move your cursor to inspect the room.
+        </p>
+
+        <div class="cctv-box" id="cctv-box">
+          <canvas id="cctv-canvas" width="800" height="450"></canvas>
+          <div class="cam-hud">
+            <span class="cctv-rec" data-i18n-html="cctvRec"><span class="rec-dot"></span> LIVE · CAM-01 Living Room & Wardrobe Hall</span>
+            <span id="live-clock">2026-11-30 19:46:50</span>
+          </div>
+        </div>
+        <div class="room-caption">
+          <span id="cctv-status">Feed is dim—click above to turn on the flashlight and inspect details.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7: THE CHILLING FINALE -->
+    <section id="sec-ending">
+      <div class="card ending-card">
+        <h2 style="color:#fca5a5;" data-i18n="endingTitle">🔐 Apt 402 · Final Viewing Confirmation</h2>
+        <p style="color:#d1d5db; font-size:0.94rem;" data-i18n="endingIntro">
+          Thank you for scrolling to the end. Based on your browsing activity and selections above, the system has generated your compatibility report:
+        </p>
+
+        <div class="terminal-log" id="terminal-log">
+          <div data-i18n="termLine1">&gt; Verifying viewing device... DONE</div>
+          <div><span data-i18n="termLine2Label">&gt; Your Living Profile: </span><span id="echo-profile" class="warn">Incomplete (Defaulted to "Living Alone / Nocturnal" profile)</span></div>
+          <div data-i18n-html="termLine3">&gt; Live Unit Status: <span class="warn">OCCUPIED (Deadbolt locked from inside)</span></div>
+          <div data-i18n-html="termLine4">&gt; 6.6 ㎡ Cavity Status: <span class="warn">DOOR OPEN</span></div>
+          <div id="live-distance-line" data-i18n-html="termLine5">&gt; Observation Distance: <span class="warn">~1.8 meters (Directly in your blind spot)</span></div>
+        </div>
+
+        <button class="btn-danger" id="final-btn" type="button" data-i18n="finalBtn">Find Out Why Apt 402 Offers "First Month Free"</button>
+
+        <div class="final-reveal" id="final-reveal">
+          <h3 style="color:#f87171; font-size:1.25rem; margin-bottom:12px;" data-i18n="revealTitle">Welcome home, Tenant #9.</h3>
+          <p style="color:#e5e7eb; margin-bottom:12px;" data-i18n-html="revealP1">
+            This "Rental Guide" you just read from top to bottom wasn't written as an ad by the landlord—it was a <strong>survival memo</strong> secretly left in the drafts by the previous tenant before they vanished, quietly reworded by the landlord into "friendly reminders."
+          </p>
+          <p style="color:#e5e7eb; margin-bottom:12px;" data-i18n-html="revealP2">
+            The reason the "first month is free" isn't a lack of tenants. What the apartment needs is someone <strong>who turns the lights off on time and sits with their back to the wardrobe staring at a screen</strong>.
+          </p>
+          <p style="color:#fca5a5; font-weight:600; margin-bottom:16px;" data-i18n-html="revealP3">
+            One last thing:<br>
+            You thought you were looking at a distant "Apt 402" on your phone or computer.<br>
+            Now, do not turn around suddenly—just check with the corner of your eye:<br>
+            Is the door, or the closet right behind you, also cracked open a sliver?
+          </p>
+          <div style="font-family:monospace; font-size:0.82rem; color:#9ca3af; border-top:1px solid rgba(255,255,255,0.1); padding-top:12px;" data-i18n-html="revealFooter">
+            Vital signs detected inside room: <span style="color:#ef4444; font-weight:700;">2</span> &nbsp;|&nbsp;
+            ↑ Try scrolling back up now and look at those "normal" photos again.
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Landlord Chat -->
+  <div id="chat-widget">
+    <div class="chat-box" id="chat-box">
+      <div style="font-weight:700; margin-bottom:6px;" id="chat-sender">Landlord · Mr. Li</div>
+      <div id="chat-msg" style="color:var(--text-muted); line-height:1.5;">
+        Hi there! I see you're checking out Apt 402—it's in high demand, so feel free to ask me anything 😊
+      </div>
+    </div>
+    <button class="chat-pill" id="chat-pill" type="button">
+      <span id="chat-dot" style="width:8px;height:8px;border-radius:50%;background:#10b981;"></span>
+      <span id="chat-pill-text">Chat with Landlord</span>
+    </button>
+  </div>
+
+  <script>
+    (() => {
+      // ---------- State ----------
+      const state = {
+        lang: 'en',
+        progress: 0,
+        room: 'living',
+        lightsOn: false,
+        activeBp: 'living',
+        thermal: false,
+        knockCount: 0,
+        knockState: 'idle',
+        reviewsOpen: false,
+        flashlight: false,
+        cctvPhase: 'default',
+        mouseX: 400,
+        mouseY: 225,
+        entitySeen: false,
+        entityGone: false,
+        glitching: false,
+        truthRevealed: false,
+        audioEnabled: false,
+        quiz: {
+          companions: null,
+          schedule: null,
+          sleep: null
+        }
+      };
+
+      // ---------- Translations (EN / ZH) ----------
+      const I18N = {
+        en: {
+          langSwitchLabel: '中文',
+          navHero: 'Photos',
+          navQuiz: 'Tenant Fit',
+          navFloorplan: 'Floor Plan',
+          navRules: 'House Rules',
+          navCctv: 'Live Security',
+          audioOff: 'Tour Audio',
+          audioOn: 'Sound On',
+          audioWarn: 'Do Not Mute',
+
+          badgeMainNormal: 'Direct Owner · No Agent Fee',
+          badgeMainTruth: 'Occupied · Non-Cancellable',
+          badgeAspect: 'Dual-Aspect Lighting',
+          badgeMoveIn: 'Move-In Ready',
+          badgeExtraNormal: '300m to Subway',
+          badgeExtraTruth: 'Deadbolt Locked',
+          heroTitleNormal: 'Happiness Gardens, Bldg 7, Apt 402 · Sunny 2BR',
+          heroTitleTruth: 'Happiness Gardens, Bldg 7, Apt 402 · You Are Already Inside',
+          heroSubNormal: 'Minimalist Nordic interior with abundant natural light and residential utility rates. Well-kept by the previous tenant—all furniture and appliances stay. Available for immediate viewing and move-in.',
+          heroSubTruth: "Don't look back. It doesn't like being stared at. Pretend you're still browsing the listing.",
+          corruptedNote: "[DRAFT RESTORED] Welcome home. The keypad code hasn't changed, and I kept your spare key. Keep scrolling—don't rush to close this tab.",
+          priceNormalHtml: '¥ 2,600 <span>/ mo (First month free, 1-mo deposit)</span>',
+          priceTruthHtml: '¥ 0 <span>/ First month free (paid by the previous tenant)</span>',
+          updateNormalHtml: 'Status: Available · Verified Today',
+          updateTruthHtml: '<span style="color:#ef4444;">Occupants Inside: 2 · Syncing Live</span>',
+
+          tabLiving: '🛋️ Living Room',
+          tabMaster: '🛏️ Master Bedroom',
+          tabHall: '🚪 Entryway Hall',
+          lightSimNight: '💡 Simulate Night Lights',
+          lightBackDay: '☀️ Switch to Daylight',
+          lightTruthOff: '💡 Turn Off Lights (It hates brightness)',
+          lightTruthOn: '💡 Turn On Lights',
+          hudDay: 'Live Preview · Natural Daylight',
+          hudNight: 'Live Preview · Night Indoor Lighting',
+          hudRight: 'Happiness Gardens 7-402',
+          roomHint: 'Tip: Click above to switch rooms or toggle the lights',
+          roomDescriptions: {
+            living: {
+              normal: 'South-facing living room with a cozy loveseat, oak coffee table, and floor-to-ceiling windows flooded with afternoon sun.',
+              corrupted: 'The curtains by the window just twitched. The sofa directly faces that unlocked closet hallway.'
+            },
+            master: {
+              normal: 'Spacious, quiet master bedroom with a custom floor-to-ceiling wardrobe and brand-new bedding.',
+              corrupted: "The wardrobe door is ajar by about five centimeters. It's unnaturally pitch-black inside—and deeper than the wall."
+            },
+            hall: {
+              normal: 'Clean, bright entryway equipped with a smart keypad lock and shoe bench for a welcoming return home.',
+              corrupted: 'An extra pair of soaked slippers sits beside the shoe rack, toes pointing inward.'
+            }
+          },
+
+          specAreaLabel: 'Gross Area',
+          specLayoutLabel: 'Layout',
+          specLayoutVal: '2 Bed · 1 Living · 1 Bath',
+          specFloorLabel: 'Floor',
+          specFloorVal: '4F / 6F',
+          specLockLabel: 'Door Lock',
+          specLockNormal: 'Smart Keypad Lock',
+          specLockTruth: 'Jammed from Inside',
+
+          quizTitle: "📝 Owner's Note & Tenant Lifestyle Quiz",
+          quizSub: 'I used to live here myself and hope to rent to someone tidy with a steady routine. Check your habits below to see if this place fits you:',
+          q1Title: '1. How many people plan to live here?',
+          q1Opt1: 'Living Alone',
+          q1Opt2: 'Two Roommates / Couple',
+          q1Opt3: 'Family',
+          q2Title: '2. Around what time do you usually turn off the lights to sleep?',
+          q2Opt1: 'Before 23:00 (Early)',
+          q2Opt2: 'After 01:00 AM',
+          q2Opt3: 'Often Up All Night',
+          q3Title: '3. How lightly or deeply do you sleep?',
+          q3Opt1: 'Heavy sleeper, rarely wake up',
+          q3Opt2: 'Light sleeper, wake at any noise',
+          quizValues: {
+            alone: 'Living Alone',
+            two: 'Two Roommates / Couple',
+            family: 'Family',
+            early: 'Before 23:00 (Early)',
+            late: 'After 01:00 AM',
+            allnight: 'Often Up All Night',
+            heavy: 'Heavy sleeper, rarely wake up',
+            light: 'Light sleeper, wake at any noise'
+          },
+          quizFullMatch: (c, s) => `Match Score 98%! Wonderful—it's super quiet here, ideal for "${c} · ${s}"!`,
+          quizPartial: 'Preferences noted. Please select the remaining option(s)...',
+          echoDefault: 'Incomplete (Defaulted to "Living Alone / Nocturnal" profile)',
+          echoFull: (c, s, sl) => `${c} / ${s} / ${sl} (Assessment: Optimal Observation Subject)`,
+
+          fpTitle: '📐 Floor Plan & Measured Space',
+          fpSub: 'Click any area on the floor plan below to inspect dimensions and field notes.',
+          thermalEnable: '🌡️ Enable Thermal / Acoustic Scan',
+          thermalDisable: '🌡️ Disable Thermal Scan',
+          bpLivingName: 'Living & Dining',
+          bpMasterName: 'Master BR (w/ Wardrobe)',
+          bpBathName: '2nd BR, Kitchen & Bath',
+          bpVoidNormalHtml: '<span>Unmarked<br>Cavity</span>',
+          bpVoidThermalHtml: '<span>36.8°C<br>Living Heat</span>',
+          bpData: {
+            living: {
+              title: 'Living & Dining (28.0 ㎡)',
+              desc: 'Well-proportioned layout with bright south-facing floor-to-ceiling windows. The TV wall backs onto an exterior wall with solid soundproofing.'
+            },
+            master: {
+              title: 'Master Bedroom w/ Wardrobe (29.6 ㎡)',
+              desc: 'The wardrobe is recessed into the west wall with a depth of 1.8 meters, sealed at the back with thin lightweight plywood.'
+            },
+            bath: {
+              title: '2nd Bedroom, Kitchen & Bath (13.8 ㎡)',
+              desc: 'Dry-wet separated bathroom with water heater mounted above the drop ceiling. Water pressure runs slightly high at night in this older building.'
+            },
+            void: {
+              title: 'Unmarked Cavity (6.6 ㎡)',
+              desc: 'An enclosed space with no labeled purpose on the architectural blueprint, sandwiched between the master wardrobe and living room wall.'
+            }
+          },
+          knockBtn: "✊ Knock on This Wall to Test If It's Hollow",
+          knockHollow: 'Thud, thud... (Sounds completely hollow inside)',
+          knockBack: '...Did something just knock back three times from inside the wall? (Thud, thud, thud)',
+          bpSumHeader: 'Listed Gross Area: <strong>78.0 ㎡</strong><br />Measured Room Total: <strong>71.4 ㎡</strong><br />',
+          areaDiffNormal: '6.6 ㎡ discrepancy (typically shared walls / utility shafts)',
+          areaDiffThermalHtml: '<span style="color:#ef4444;">ANOMALY: Constant 36.8°C heat source detected inside the 6.6 ㎡ sealed cavity</span>',
+
+          rulesTitle: '📋 House Rules (Please Acknowledge Each)',
+          rulesSub: 'Neighbors in this older complex value peace and quiet. Please acknowledge these small rules before moving in:',
+          rule1Main: '1. Take care of the appliances and sort & take your trash downstairs on schedule.',
+          rule1Whisper: '...Though none of the last three tenants ever went downstairs much.',
+          rule2Main: '2. Please tread lightly when returning late; do not slam the security door.',
+          rule2Whisper: 'The security door can be deadbolted from the outside, and no one inside can turn the knob.',
+          rule3Main: '3. After 11:00 PM, if the master wardrobe door opens a crack by itself, do not close it.',
+          rule3Whisper: "Every time you shut it, it pushes back open half an hour later. It just wants to check if you're asleep.",
+          rule4Main: '4. If you notice an extra pair of slippers in the entryway, do not count how many pairs there are—go straight to your room.',
+          rule4Whisper: 'Do not look down at which way the toes point. If they point inside, it just got back.',
+          rule5Main: '5. Try not to look into the bathroom mirror after 2:00 AM; steam builds up easily in old pipes and plays tricks on your eyes.',
+          rule5Whisper: "That isn't steam. While you lean down to wash your face, it stands right behind the shower curtain.",
+
+          reviewsTitle: '💬 Past Tenant Reviews',
+          reviewsSub: 'Verified feedback from previous residents of Apt 402',
+          rev1Author: 'Tenant Mr. Lin · Nov 2025',
+          rev1Text: 'Amazing natural light, super close to the subway, and the landlord is very polite. Great value for the price!',
+          rev2Author: 'Tenant Ms. Chen · Feb 2026',
+          rev2Text: 'The furniture is practically brand new—barely had to buy anything. Very quiet at night, great for a woman living alone.',
+          expandReviewsClosed: '📂 View Collapsed Early Move-Out Logs (3)',
+          expandReviewsOpen: 'Hide Anomaly Logs',
+          rev3Author: 'Tenant Zhou** · Jun 2026 (Moved out after 9 days)',
+          rev3Tag: 'Moved Out',
+          rev3Text: 'I locked my bedroom door from the inside, yet the next morning the key was sitting in the keyhole outside. I asked property management for hallway CCTV, and they told me the 4th-floor camera broke six months ago.<br>Also, why is the master wardrobe 1.8 meters deep? Aren\'t normal closets 0.6 meters?',
+          rev4Author: 'Tenant Lu** · Sep 2026 (Lost contact after 4 days)',
+          rev4Tag: 'Unresolved Lease',
+          rev4Text: 'Ordered takeout last night. The delivery driver knocked and asked, "Someone else in there with you? Somebody behind your curtains kept waving at me—I thought it was you standing there." But I was in the bathroom the entire time.',
+          rev5Author: 'Automated System Note · Nov 2026',
+          rev5Tag: 'ANOMALY',
+          rev5Text: "[Deleted by Landlord] The previous tenant's phone is still connected to Apt 402's Wi-Fi with full signal strength. Location ping originates from inside the master bedroom wall.",
+
+          cctvTitle: '📷 Living Room Live Security Feed (Preview)',
+          cctvSub: 'The landlord installed a smart monitoring camera in the corner of the living room. Move your cursor to inspect the room.',
+          cctvRec: '<span class="rec-dot"></span> LIVE · CAM-01 Living Room & Wardrobe Hall',
+          flashOffBtn: '🔦 Turn On Flashlight (Move cursor to illuminate)',
+          flashOnBtn: '🔦 Turn Off Flashlight',
+          cctvStatusDefault: 'Feed is dim—click above to turn on the flashlight and inspect details.',
+          cctvStatusFlash: 'Flashlight ON: Slowly sweep your cursor toward the wardrobe hallway on the right.',
+          cctvStatusSeenHtml: '<span style="color:#f87171;">WARNING: Anomalous humanoid silhouette detected on the right—</span>',
+          cctvStatusGoneHtml: '<span style="color:#fca5a5;">Signal restored. Whatever was standing there is gone... and the wardrobe door is wide open.</span>',
+
+          endingTitle: '🔐 Apt 402 · Final Viewing Confirmation',
+          endingIntro: 'Thank you for scrolling to the end. Based on your browsing activity and selections above, the system has generated your compatibility report:',
+          termLine1: '> Verifying viewing device... DONE',
+          termLine2Label: '> Your Living Profile: ',
+          termLine3: '> Live Unit Status: <span class="warn">OCCUPIED (Deadbolt locked from inside)</span>',
+          termLine4: '> 6.6 ㎡ Cavity Status: <span class="warn">DOOR OPEN</span>',
+          termLine5: '> Observation Distance: <span class="warn">~1.8 meters (Directly in your blind spot)</span>',
+          finalBtn: 'Find Out Why Apt 402 Offers "First Month Free"',
+          revealTitle: 'Welcome home, Tenant #9.',
+          revealP1: 'This "Rental Guide" you just read from top to bottom wasn\'t written as an ad by the landlord—it was a <strong>survival memo</strong> secretly left in the drafts by the previous tenant before they vanished, quietly reworded by the landlord into "friendly reminders."',
+          revealP2: 'The reason the "first month is free" isn\'t a lack of tenants. What the apartment needs is someone <strong>who turns the lights off on time and sits with their back to the wardrobe staring at a screen</strong>.',
+          revealP3: 'One last thing:<br>You thought you were looking at a distant "Apt 402" on your phone or computer.<br>Now, do not turn around suddenly—just check with the corner of your eye:<br>Is the door, or the closet right behind you, also cracked open a sliver?',
+          revealFooter: 'Vital signs detected inside room: <span style="color:#ef4444; font-weight:700;">2</span> &nbsp;|&nbsp; ↑ Try scrolling back up now and look at those "normal" photos again.',
+
+          titleTruth: 'Apt 402 · It Is Right Behind You',
+          titleDeep: 'Apt 402 · Do Not Look Back',
+          titleMid: 'Happiness Gardens 7-402 · Read Carefully',
+          titleNormal: 'HavenSelect | Happiness Gardens 7-402 · Modern 2BR (Direct Owner)',
+          brandDeep: 'Apt 402 · Live Watch',
+          brandMid: 'Happiness Gardens 7-402',
+          brandNormal: 'HavenSelect · Direct Owner',
+          chatPillDeep: 'It is watching you',
+          chatSenderDeep: 'Apt 402',
+          chatMsgDeep: "You finally scrolled all the way down. Don't rush off—stay with me a little longer.",
+          chatPillMid: 'Landlord (typing…)',
+          chatMsgMid: 'After 11:00 PM, never knock on the back panel of the wardrobe.',
+          chatPillNormal: 'Chat with Landlord',
+          chatSenderNormal: 'Landlord · Mr. Li',
+          chatMsgNormal: "Hi there! I see you're checking out Apt 402—it's in high demand, so feel free to ask me anything 😊"
+        },
+        zh: {
+          langSwitchLabel: 'English',
+          navHero: '房源实拍',
+          navQuiz: '入住匹配',
+          navFloorplan: '户型解析',
+          navRules: '入住须知',
+          navCctv: '实时安防',
+          audioOff: '开启看房音效',
+          audioOn: '音效已开启',
+          audioWarn: '不要关掉声音',
+
+          badgeMainNormal: '房东直租 · 免中介费',
+          badgeMainTruth: '已入住 · 不可退租',
+          badgeAspect: '南北通透',
+          badgeMoveIn: '精装拎包入住',
+          badgeExtraNormal: '近地铁 300m',
+          badgeExtraTruth: '门锁已反锁',
+          heroTitleNormal: '幸福里小区 7栋 402室 · 阳光精装两居室',
+          heroTitleTruth: '幸福里 7栋 402室 · 你已经在这里了',
+          heroSubNormal: '全屋北欧简约装修，采光极佳，民水民电。前租客爱惜房子，家具家电全套保留，随时可看房入住。',
+          heroSubTruth: '不要回头。它不喜欢被人直视。假装你还在认真看房。',
+          corruptedNote: '[原稿恢复] 欢迎回家。门锁密码没变，钥匙我一直留着。请继续往下看，别急着关掉页面。',
+          priceNormalHtml: '¥ 2,600 <span>/ 月（首月免租，押一付一）</span>',
+          priceTruthHtml: '¥ 0 <span>/ 首月免租（代价由上一位租客支付）</span>',
+          updateNormalHtml: '房源状态：待入住 · 今日已核验',
+          updateTruthHtml: '<span style="color:#ef4444;">室内人数：2 · 实时同步中</span>',
+
+          tabLiving: '🛋️ 客厅',
+          tabMaster: '🛏️ 主卧',
+          tabHall: '🚪 玄关走廊',
+          lightSimNight: '💡 模拟夜间开灯',
+          lightBackDay: '☀️ 切换回日间光',
+          lightTruthOff: '💡 关灯（它不喜欢亮）',
+          lightTruthOn: '💡 开灯',
+          hudDay: '实景预览 · 日间自然光',
+          hudNight: '实景预览 · 夜间室内灯光',
+          hudRight: '幸福里 7-402',
+          roomHint: '提示：可点击上方切换房间或开关灯光',
+          roomDescriptions: {
+            living: {
+              normal: '客厅朝南，配备舒适双人沙发、原木茶几与落地窗，午后阳光可以洒满整个房间。',
+              corrupted: '落地窗的窗帘动了一下。沙发正对着那扇没有锁的衣柜走廊。'
+            },
+            master: {
+              normal: '主卧宽敞安静，定制通顶大衣柜收纳空间充足，床品已全部换新。',
+              corrupted: '衣柜门开了一条大约五厘米的缝。里面黑得不正常，而且比墙还要深。'
+            },
+            hall: {
+              normal: '入户玄关整洁明亮，配备智能密码锁与换鞋凳，归家仪式感满满。',
+              corrupted: '鞋柜旁边多了一双湿漉漉的拖鞋，鞋尖正朝着屋里。'
+            }
+          },
+
+          specAreaLabel: '建筑面积',
+          specLayoutLabel: '户型结构',
+          specLayoutVal: '2室 1厅 1卫',
+          specFloorLabel: '所在楼层',
+          specFloorVal: '4层 / 共6层',
+          specLockLabel: '门锁类型',
+          specLockNormal: '智能密码锁',
+          specLockTruth: '内部已卡死',
+
+          quizTitle: '📝 房东寄语 & 入住习惯小调研',
+          quizSub: '这套房子是我自己以前住的，希望租给生活规律、爱干净的朋友。您可以先简单勾选一下习惯，看看适不适合这里：',
+          q1Title: '1. 您计划几个人居住？',
+          q1Opt1: '独自一人',
+          q1Opt2: '两人合住',
+          q1Opt3: '家庭居住',
+          q2Title: '2. 您平时晚上大概几点关灯休息？',
+          q2Opt1: '23:00 前早睡',
+          q2Opt2: '凌晨 1:00 后',
+          q2Opt3: '经常通宵熬夜',
+          q3Title: '3. 您的睡眠质量如何？',
+          q3Opt1: '睡眠很沉，不易醒',
+          q3Opt2: '睡眠较浅，有动静会醒',
+          quizValues: {
+            alone: '独自一人',
+            two: '两人合住',
+            family: '家庭居住',
+            early: '23:00 前早睡',
+            late: '凌晨 1:00 后',
+            allnight: '经常通宵熬夜',
+            heavy: '睡眠很沉，不易醒',
+            light: '睡眠较浅，有动静会醒'
+          },
+          quizFullMatch: (c, s) => `匹配度 98%！太好了，这里非常安静，非常适合“${c} · ${s}”的您入住！`,
+          quizPartial: '已记录您的偏好，请继续选择其余两项……',
+          echoDefault: '未填写完整（系统已默认按“独居 / 夜间活动”建档）',
+          echoFull: (c, s, sl) => `${c} / ${s} / ${sl}（评估：最佳观测样本）`,
+
+          fpTitle: '📐 房屋户型图与实测空间',
+          fpSub: '点击下方户型图中的各个区域，查看具体尺寸与实测说明。',
+          thermalEnable: '🌡️ 开启热成像 / 声学检测',
+          thermalDisable: '🌡️ 关闭热成像检测',
+          bpLivingName: '客厅 & 餐厅',
+          bpMasterName: '主卧（含定制衣柜）',
+          bpBathName: '次卧 & 厨卫',
+          bpVoidNormalHtml: '<span>未标注<br>夹层</span>',
+          bpVoidThermalHtml: '<span>36.8°C<br>活体热源</span>',
+          bpData: {
+            living: {
+              title: '客厅 & 餐厅（28.0 ㎡）',
+              desc: '空间方正，南向落地窗采光充足。电视墙后方为外墙，隔音良好。'
+            },
+            master: {
+              title: '主卧（含定制衣柜，29.6 ㎡）',
+              desc: '衣柜内嵌于西侧墙体，深度 1.8 米，背板采用轻质三合板封边。'
+            },
+            bath: {
+              title: '次卧 & 厨卫（13.8 ㎡）',
+              desc: '干湿分离，热水器安装于吊顶内，老小区夜间水压略高。'
+            },
+            void: {
+              title: '未标注夹层（6.6 ㎡）',
+              desc: '建筑图纸未标明用途的封闭区域，夹在主卧衣柜与客厅墙体之间。'
+            }
+          },
+          knockBtn: '✊ 敲击这面墙测试是否为空心',
+          knockHollow: '咚、咚……（声音很空，里面是空的）',
+          knockBack: '……刚刚墙里面，是不是也回敲了三下？（咚、咚、咚）',
+          bpSumHeader: '标注建筑面积：<strong>78.0 ㎡</strong><br />各房间实测合计：<strong>71.4 ㎡</strong><br />',
+          areaDiffNormal: '差额 6.6 ㎡（通常为公摊/墙体厚度）',
+          areaDiffThermalHtml: '<span style="color:#ef4444;">异常：6.6 ㎡ 封闭夹层内检测到恒定 36.8°C 热源</span>',
+
+          rulesTitle: '📋 入住须知（请逐条确认）',
+          rulesSub: '老小区邻里关系讲究，以下几条小规矩还请入住前知晓：',
+          rule1Main: '1. 爱惜家电，垃圾按时下楼分类丢弃。',
+          rule1Whisper: '……不过最近三任租客，都没怎么下过楼。',
+          rule2Main: '2. 晚归请轻手轻脚，不要大力摔防盗门。',
+          rule2Whisper: '防盗门可以从外面反锁，但里面的人拧不开。',
+          rule3Main: '3. 晚上十一点后，如果主卧衣柜门自己开了一条缝，不要去关它。',
+          rule3Whisper: '你关一次，它半小时后会再推开一次。它只是想看看你睡着没有。',
+          rule4Main: '4. 回家时如果发现玄关多了一双拖鞋，不要去数有几双，直接回房间。',
+          rule4Whisper: '不要低头看鞋尖朝向。如果朝里，说明它刚回来。',
+          rule5Main: '5. 凌晨两点后尽量不要照卫生间的镜子，老房子水汽大，容易看花眼。',
+          rule5Whisper: '那不是水汽。你在低头洗脸的时候，它就站在浴帘后面。',
+
+          reviewsTitle: '💬 历史租客评价',
+          reviewsSub: '来自过往入住过 402 室的真实反馈',
+          rev1Author: '租客 林先生 · 2025年11月',
+          rev1Text: '采光真的很好，离地铁近，房东人也很客气，性价比很高！',
+          rev2Author: '租客 陈小姐 · 2026年02月',
+          rev2Text: '家具都很新，几乎不用自己买东西。晚上挺安静的，适合独居女生。',
+          expandReviewsClosed: '📂 查看被房东折叠的近期退租记录（3条）',
+          expandReviewsOpen: '收起异常记录',
+          rev3Author: '租客 周** · 2026年06月（入住 9 天退租）',
+          rev3Tag: '已退租',
+          rev3Text: '我把卧室门从里面反锁了，但第二天早上钥匙插在门外。我问物业调走廊监控，物业说 4 楼的监控早在半年前就坏了。<br>对了，为什么主卧衣柜的进深有 1.8 米？正常衣柜不是 0.6 米吗？',
+          rev4Author: '租客 陆** · 2026年09月（入住 4 天失联）',
+          rev4Tag: '未办理退租',
+          rev4Text: '昨晚点外卖，骑手在门外敲门，问我“你屋里还有人？刚才窗帘后面一直有人朝我招手，我还以为你站那儿呢”。可我当时一直在卫生间里。',
+          rev5Author: '系统自动备注 · 2026年11月',
+          rev5Tag: '异常',
+          rev5Text: '[该记录已被房东删除] 上一位租客的手机至今仍连接着 402 室的 Wi-Fi，信号强度满格，位置显示在主卧墙体内部。',
+
+          cctvTitle: '📷 客厅实时安防画面（试看）',
+          cctvSub: '房东在客厅角落安装了智能看护镜头。您可以移动鼠标查看当前室内状态。',
+          cctvRec: '<span class="rec-dot"></span> LIVE · CAM-01 客厅与衣柜走廊',
+          flashOffBtn: '🔦 开启手电筒照明（移动鼠标照亮）',
+          flashOnBtn: '🔦 关闭手电筒',
+          cctvStatusDefault: '画面偏暗，可点击上方开启手电筒查看细节。',
+          cctvStatusFlash: '手电筒已开启：请缓慢移动鼠标扫过右侧衣柜走廊。',
+          cctvStatusSeenHtml: '<span style="color:#f87171;">警告：画面右侧检测到异常人形轮廓——</span>',
+          cctvStatusGoneHtml: '<span style="color:#fca5a5;">信号恢复。刚才站在那里的东西不见了……衣柜门完全敞开了。</span>',
+
+          endingTitle: '🔐 402室 · 最终看房确认',
+          endingIntro: '感谢您耐心看到最后。系统已根据您的浏览轨迹与刚才的选择，自动生成了本房源的适配报告：',
+          termLine1: '> 正在核验浏览终端…… 完成',
+          termLine2Label: '> 您的居住偏好：',
+          termLine3: '> 房源实时状态：<span class="warn">已入住（当前门锁从内部反锁）</span>',
+          termLine4: '> 空间差额（6.6 ㎡）状态：<span class="warn">门已打开</span>',
+          termLine5: '> 观测距离：<span class="warn">约 1.8 米（正位于您的视线盲区）</span>',
+          finalBtn: '查看为什么 402 室“首月免租”',
+          revealTitle: '欢迎入住，第 9 位租客。',
+          revealP1: '您刚才从头到尾浏览的这份《租房指南》，并不是房东写的广告——它是上一位租客在彻底失联前，偷偷留在草稿箱里的<strong>求生备忘录</strong>，只是被房东改成了“温馨提示”。',
+          revealP2: '之所以“首月免租”，是因为房子从来不缺住客，缺的是<strong>能按时关灯、背对着衣柜坐着看屏幕的人</strong>。',
+          revealP3: '还有最后一件事：<br>您一直以为自己在用手机或电脑，看一间远在别处的“402 室”。<br>现在，请不要猛地回头——先用余光确认一下：<br>您身后的那扇门，或者衣柜，是不是也开了一条缝？',
+          revealFooter: '当前室内生命体征计数：<span style="color:#ef4444; font-weight:700;">2</span> &nbsp;|&nbsp; ↑ 现在试着往上滑回去，看看那些“正常”的照片吧。',
+
+          titleTruth: '402室 · 它就在你身后',
+          titleDeep: '402室 · 请不要回头',
+          titleMid: '幸福里 7栋 402室 · 请仔细阅读',
+          titleNormal: '安居优选 | 幸福里 7栋 402室 · 精装两居室（房东直租）',
+          brandDeep: '402室 · 实时看护',
+          brandMid: '幸福里 7-402',
+          brandNormal: '安居优选 · 房东直租',
+          chatPillDeep: '它正在看着你',
+          chatSenderDeep: '402室',
+          chatMsgDeep: '你终于滑到底了。别急着走，再陪我待一会儿。',
+          chatPillMid: '房东（输入中…）',
+          chatMsgMid: '晚上十一点以后，千万不要去敲衣柜的背板。',
+          chatPillNormal: '在线咨询房东',
+          chatSenderNormal: '房东 · 李先生',
+          chatMsgNormal: '您好！看到您在看 402 室，这套房子非常抢手，有任何问题都可以直接问我哦 😊'
+        }
+      };
+
+      const t = () => I18N[state.lang];
+
+      // ---------- Web Audio API (Atmospheric, Non-Painful) ----------
+      let audioCtx = null;
+      let droneOsc = null;
+      let droneGain = null;
+      let subOsc = null;
+
+      function initAudio() {
+        if (audioCtx) return;
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContext) return;
+        audioCtx = new AudioContext();
+
+        // Low room-tone drone
+        droneOsc = audioCtx.createOscillator();
+        subOsc = audioCtx.createOscillator();
+        const filter = audioCtx.createBiquadFilter();
+        droneGain = audioCtx.createGain();
+
+        droneOsc.type = 'sine';
+        droneOsc.frequency.value = 58;
+        subOsc.type = 'triangle';
+        subOsc.frequency.value = 116;
+
+        filter.type = 'lowpass';
+        filter.frequency.value = 160;
+
+        droneGain.gain.value = 0.0;
+
+        droneOsc.connect(filter);
+        subOsc.connect(filter);
+        filter.connect(droneGain);
+        droneGain.connect(audioCtx.destination);
+
+        droneOsc.start();
+        subOsc.start();
+      }
+
+      function updateAudioDepth(p) {
+        if (!audioCtx || !state.audioEnabled || !droneGain) return;
+        const now = audioCtx.currentTime;
+        // Fade in slowly after 25% scroll
+        const targetGain = p < 0.22 ? 0.005 : Math.min(0.14, (p - 0.2) * 0.16);
+        droneGain.gain.setTargetAtTime(targetGain, now, 0.25);
+        droneOsc.frequency.setTargetAtTime(58 - p * 14, now, 0.3);
+      }
+
+      function playKnock(pitch = 110, delay = 0) {
+        if (!audioCtx || !state.audioEnabled) return;
+        const now = audioCtx.currentTime + delay;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(pitch, now);
+        osc.frequency.exponentialRampToValueAtTime(38, now + 0.12);
+        gain.gain.setValueAtTime(0.22, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.17);
+      }
+
+      function playStaticBurst(duration = 0.12) {
+        if (!audioCtx || !state.audioEnabled) return;
+        const bufferSize = audioCtx.sampleRate * duration;
+        const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = (Math.random() * 2 - 1) * 0.18;
+        }
+        const noise = audioCtx.createBufferSource();
+        noise.buffer = buffer;
+        const gain = audioCtx.createGain();
+        gain.gain.value = 0.2;
+        noise.connect(gain);
+        gain.connect(audioCtx.destination);
+        noise.start();
+      }
+
+      const audioToggle = document.getElementById('audio-toggle');
+      const audioIcon = document.getElementById('audio-icon');
+      const audioLabel = document.getElementById('audio-label');
+
+      function updateAudioLabel() {
+        const dict = t();
+        audioIcon.textContent = state.audioEnabled ? '🔊' : '🔇';
+        audioLabel.textContent = state.audioEnabled
+          ? (state.progress > 0.65 ? dict.audioWarn : dict.audioOn)
+          : dict.audioOff;
+      }
+
+      audioToggle.addEventListener('click', () => {
+        initAudio();
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        state.audioEnabled = !state.audioEnabled;
+        updateAudioLabel();
+        if (!state.audioEnabled && droneGain && audioCtx) {
+          droneGain.gain.setTargetAtTime(0, audioCtx.currentTime, 0.1);
+        } else {
+          updateAudioDepth(state.progress);
+        }
+      });
+
+      // ---------- Color Interpolation & Scroll Atmosphere ----------
+      function lerp(a, b, tVal) {
+        return a + (b - a) * tVal;
+      }
+
+      function lerpColor(c1, c2, tVal) {
+        const r = Math.round(lerp(c1[0], c2[0], tVal));
+        const g = Math.round(lerp(c1[1], c2[1], tVal));
+        const b = Math.round(lerp(c1[2], c2[2], tVal));
+        return `rgb(${r}, ${g}, ${b})`;
+      }
+
+      const overlay = document.getElementById('atmosphere-overlay');
+      const header = document.getElementById('site-header');
+      const brandDot = document.getElementById('brand-dot');
+      const brandName = document.getElementById('brand-name');
+      const chatPillText = document.getElementById('chat-pill-text');
+      const chatMsg = document.getElementById('chat-msg');
+      const chatSender = document.getElementById('chat-sender');
+      const chatDot = document.getElementById('chat-dot');
+
+      function onScroll() {
+        const docH = document.documentElement.scrollHeight - window.innerHeight;
+        const p = docH > 0 ? Math.min(1, Math.max(0, window.scrollY / docH)) : 0;
+        state.progress = p;
+
+        const root = document.documentElement.style;
+        root.setProperty('--p', p.toFixed(3));
+
+        // Phase 1: 0 -> 0.35 (normal warm)
+        // Phase 2: 0.35 -> 0.72 (cooling, darkening)
+        // Phase 3: 0.72 -> 1.0 (pitch dark dread)
+        if (p < 0.35) {
+          const factor = p / 0.35;
+          root.setProperty('--bg', lerpColor([250, 248, 245], [235, 233, 228], factor));
+          root.setProperty('--surface', lerpColor([255, 255, 255], [248, 247, 244], factor));
+          root.setProperty('--surface-alt', lerpColor([243, 240, 234], [229, 227, 222], factor));
+          root.setProperty('--text', '#1f2937');
+          root.setProperty('--text-muted', '#6b7280');
+          root.setProperty('--border', '#e5e7eb');
+          header.style.background = 'rgba(255, 255, 255, 0.88)';
+          overlay.style.opacity = '0';
+        } else if (p < 0.72) {
+          const factor = (p - 0.35) / 0.37;
+          root.setProperty('--bg', lerpColor([235, 233, 228], [28, 28, 32], factor));
+          root.setProperty('--surface', lerpColor([248, 247, 244], [36, 36, 41], factor));
+          root.setProperty('--surface-alt', lerpColor([229, 227, 222], [24, 24, 28], factor));
+          root.setProperty('--text', lerpColor([31, 41, 55], [229, 231, 235], factor));
+          root.setProperty('--text-muted', lerpColor([107, 114, 128], [156, 163, 175], factor));
+          root.setProperty('--border', lerpColor([229, 231, 235], [55, 55, 64], factor));
+          root.setProperty('--accent', lerpColor([13, 148, 136], [185, 28, 28], factor));
+          header.style.background = factor > 0.5 ? 'rgba(24, 24, 28, 0.9)' : 'rgba(235, 233, 228, 0.9)';
+          overlay.style.opacity = (factor * 0.55).toFixed(2);
+        } else {
+          const factor = (p - 0.72) / 0.28;
+          root.setProperty('--bg', lerpColor([28, 28, 32], [6, 6, 8], factor));
+          root.setProperty('--surface', lerpColor([36, 36, 41], [14, 14, 17], factor));
+          root.setProperty('--surface-alt', lerpColor([24, 24, 28], [10, 10, 13], factor));
+          root.setProperty('--text', '#e5e7eb');
+          root.setProperty('--text-muted', '#9ca3af');
+          root.setProperty('--border', 'rgba(127, 29, 29, 0.35)');
+          root.setProperty('--accent', '#b91c1c');
+          header.style.background = 'rgba(10, 10, 13, 0.92)';
+          overlay.style.opacity = (0.55 + factor * 0.45).toFixed(2);
+        }
+
+        const dict = t();
+
+        // Dynamic document title & chat cues
+        if (state.truthRevealed) {
+          document.title = dict.titleTruth;
+          brandName.textContent = dict.brandDeep;
+          brandDot.style.background = '#ef4444';
+          chatDot.style.background = '#ef4444';
+          chatPillText.textContent = dict.chatPillDeep;
+          chatSender.textContent = dict.chatSenderDeep;
+          chatMsg.textContent = dict.chatMsgDeep;
+        } else if (p > 0.8) {
+          document.title = dict.titleDeep;
+          brandName.textContent = dict.brandDeep;
+          brandDot.style.background = '#ef4444';
+          chatDot.style.background = '#ef4444';
+          chatPillText.textContent = dict.chatPillDeep;
+          chatSender.textContent = dict.chatSenderDeep;
+          chatMsg.textContent = dict.chatMsgDeep;
+        } else if (p > 0.52) {
+          document.title = dict.titleMid;
+          brandName.textContent = dict.brandMid;
+          brandDot.style.background = 'var(--accent)';
+          chatDot.style.background = '#10b981';
+          chatPillText.textContent = dict.chatPillMid;
+          chatSender.textContent = dict.chatSenderNormal;
+          chatMsg.textContent = dict.chatMsgMid;
+        } else {
+          document.title = dict.titleNormal;
+          brandName.textContent = dict.brandNormal;
+          brandDot.style.background = 'var(--accent)';
+          chatDot.style.background = '#10b981';
+          chatPillText.textContent = dict.chatPillNormal;
+          chatSender.textContent = dict.chatSenderNormal;
+          chatMsg.textContent = dict.chatMsgNormal;
+        }
+
+        updateAudioLabel();
+        updateAudioDepth(p);
+        drawRoom();
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+
+      // ---------- Section 1: Interactive Room Canvas ----------
+      const roomCanvas = document.getElementById('room-canvas');
+      const rCtx = roomCanvas.getContext('2d');
+      const lightBtn = document.getElementById('light-toggle');
+      const roomDesc = document.getElementById('room-desc');
+      const hudLeft = document.getElementById('room-hud-left');
+
+      function updateLightAndHudText() {
+        const dict = t();
+        if (state.truthRevealed) {
+          lightBtn.textContent = state.lightsOn ? dict.lightTruthOff : dict.lightTruthOn;
+        } else {
+          lightBtn.textContent = state.lightsOn ? dict.lightBackDay : dict.lightSimNight;
+        }
+        hudLeft.textContent = state.lightsOn ? dict.hudNight : dict.hudDay;
+      }
+
+      function updateHeroDynamicText() {
+        const dict = t();
+        if (state.truthRevealed) {
+          document.getElementById('badge-main').textContent = dict.badgeMainTruth;
+          document.getElementById('badge-extra').textContent = dict.badgeExtraTruth;
+          document.getElementById('hero-title').textContent = dict.heroTitleTruth;
+          document.getElementById('hero-subtitle').textContent = dict.heroSubTruth;
+          document.getElementById('price-text').innerHTML = dict.priceTruthHtml;
+          document.getElementById('update-time').innerHTML = dict.updateTruthHtml;
+          document.getElementById('spec-lock').textContent = dict.specLockTruth;
+        } else {
+          document.getElementById('badge-main').textContent = dict.badgeMainNormal;
+          document.getElementById('badge-extra').textContent = dict.badgeExtraNormal;
+          document.getElementById('hero-title').textContent = dict.heroTitleNormal;
+          document.getElementById('hero-subtitle').textContent = dict.heroSubNormal;
+          document.getElementById('price-text').innerHTML = dict.priceNormalHtml;
+          document.getElementById('update-time').innerHTML = dict.updateNormalHtml;
+          document.getElementById('spec-lock').textContent = dict.specLockNormal;
+        }
+        updateLightAndHudText();
+      }
+
+      document.querySelectorAll('#room-tabs .tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#room-tabs .tab-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          state.room = btn.dataset.room;
+          updateRoomText();
+          drawRoom();
+        });
+      });
+
+      lightBtn.addEventListener('click', () => {
+        state.lightsOn = !state.lightsOn;
+        updateLightAndHudText();
+        drawRoom();
+      });
+
+      function updateRoomText() {
+        const key = state.truthRevealed ? 'corrupted' : 'normal';
+        roomDesc.textContent = t().roomDescriptions[state.room][key];
+      }
+
+      function drawRoom() {
+        const w = roomCanvas.width;
+        const h = roomCanvas.height;
+        const dark = state.lightsOn || state.truthRevealed;
+
+        // Background wall & floor
+        if (!dark) {
+          rCtx.fillStyle = '#f3efe6';
+          rCtx.fillRect(0, 0, w, h * 0.68);
+          rCtx.fillStyle = '#dfd3c3';
+          rCtx.fillRect(0, h * 0.68, w, h * 0.32);
+        } else {
+          rCtx.fillStyle = state.lightsOn && !state.truthRevealed ? '#1e2128' : '#0b0c10';
+          rCtx.fillRect(0, 0, w, h * 0.68);
+          rCtx.fillStyle = state.lightsOn && !state.truthRevealed ? '#16171d' : '#07080b';
+          rCtx.fillRect(0, h * 0.68, w, h * 0.32);
+        }
+
+        // Warm lamp cone if lightsOn
+        if (state.lightsOn) {
+          const grad = rCtx.createRadialGradient(w * 0.75, h * 0.35, 10, w * 0.75, h * 0.45, 320);
+          grad.addColorStop(0, state.truthRevealed ? 'rgba(180, 70, 70, 0.25)' : 'rgba(255, 224, 150, 0.32)');
+          grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+          rCtx.fillStyle = grad;
+          rCtx.fillRect(0, 0, w, h);
+        }
+
+        if (state.room === 'living') {
+          // Window
+          rCtx.fillStyle = dark ? '#080c14' : '#cfe8f3';
+          rCtx.fillRect(90, 55, 240, 175);
+          rCtx.strokeStyle = dark ? '#374151' : '#ffffff';
+          rCtx.lineWidth = 6;
+          rCtx.strokeRect(90, 55, 240, 175);
+
+          // Curtains
+          rCtx.fillStyle = dark ? '#1f2937' : '#d6cfc2';
+          rCtx.fillRect(75, 48, 42, 195);
+          rCtx.fillRect(298, 48, 42, 195);
+
+          // Sofa
+          rCtx.fillStyle = dark ? '#27272a' : '#9ca3af';
+          rCtx.fillRect(140, 260, 280, 72);
+          rCtx.fillStyle = dark ? '#1f1f23' : '#6b7280';
+          rCtx.fillRect(130, 290, 300, 52);
+
+          // Side closet / doorway on right
+          rCtx.fillStyle = dark ? '#111217' : '#e5ded3';
+          rCtx.fillRect(590, 70, 125, 245);
+          rCtx.strokeStyle = dark ? '#27272a' : '#c7beb0';
+          rCtx.lineWidth = 2;
+          rCtx.strokeRect(590, 70, 125, 245);
+
+          // Creepy crack in truthRevealed mode
+          if (state.truthRevealed) {
+            rCtx.fillStyle = '#000000';
+            rCtx.fillRect(590, 70, 22, 245);
+            // Faint pale eyes peeking from crack
+            rCtx.fillStyle = 'rgba(245, 245, 245, 0.85)';
+            rCtx.beginPath();
+            rCtx.arc(601, 142, 2.2, 0, Math.PI * 2);
+            rCtx.arc(608, 144, 2.2, 0, Math.PI * 2);
+            rCtx.fill();
+            // Pale fingers gripping edge
+            rCtx.fillStyle = 'rgba(210, 200, 195, 0.75)';
+            rCtx.fillRect(609, 178, 8, 3);
+            rCtx.fillRect(609, 184, 9, 3);
+            rCtx.fillRect(609, 190, 7, 3);
+          }
+        } else if (state.room === 'master') {
+          // Bed
+          rCtx.fillStyle = dark ? '#262626' : '#e5e7eb';
+          rCtx.fillRect(80, 240, 260, 95);
+          rCtx.fillStyle = dark ? '#171717' : '#94a3b8';
+          rCtx.fillRect(80, 205, 260, 40);
+
+          // Deep Wardrobe
+          rCtx.fillStyle = dark ? '#18181b' : '#d6cfc2';
+          rCtx.fillRect(460, 55, 250, 265);
+          rCtx.strokeStyle = dark ? '#27272a' : '#b8afa0';
+          rCtx.lineWidth = 2;
+          rCtx.strokeRect(460, 55, 250, 265);
+          rCtx.beginPath();
+          rCtx.moveTo(585, 55);
+          rCtx.lineTo(585, 320);
+          rCtx.stroke();
+
+          if (state.truthRevealed) {
+            // Wardrobe ajar with silhouette
+            rCtx.fillStyle = '#020203';
+            rCtx.fillRect(560, 55, 42, 265);
+            rCtx.fillStyle = 'rgba(235, 235, 240, 0.85)';
+            rCtx.beginPath();
+            rCtx.arc(576, 128, 2.5, 0, Math.PI * 2);
+            rCtx.arc(585, 127, 2.5, 0, Math.PI * 2);
+            rCtx.fill();
+          }
+        } else {
+          // Hallway & Entrance Door
+          rCtx.fillStyle = dark ? '#18181b' : '#cbd5e1';
+          rCtx.fillRect(320, 60, 160, 260);
+          rCtx.fillStyle = dark ? '#09090b' : '#64748b';
+          rCtx.fillRect(455, 185, 14, 24); // Smart lock
+
+          // Shoes
+          rCtx.fillStyle = dark ? '#27272a' : '#78716c';
+          rCtx.fillRect(220, 325, 26, 12);
+          rCtx.fillRect(252, 325, 26, 12);
+
+          if (state.truthRevealed) {
+            // Extra pair of shoes facing inward
+            rCtx.fillStyle = '#7f1d1d';
+            rCtx.fillRect(510, 322, 28, 13);
+            rCtx.fillRect(544, 322, 28, 13);
+            // Shadowy figure behind door frame
+            rCtx.fillStyle = 'rgba(0,0,0,0.92)';
+            rCtx.fillRect(275, 90, 45, 230);
+          }
+        }
+      }
+
+      // ---------- Section 2: Quiz ----------
+      const quizFeedback = document.getElementById('quiz-feedback');
+      const echoProfile = document.getElementById('echo-profile');
+
+      document.querySelectorAll('.quiz-q').forEach(qEl => {
+        const qKey = qEl.dataset.q;
+        qEl.querySelectorAll('.opt-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            qEl.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+            state.quiz[qKey] = btn.dataset.val;
+            updateQuizFeedback();
+          });
+        });
+      });
+
+      function updateQuizFeedback() {
+        const dict = t();
+        const { companions, schedule, sleep } = state.quiz;
+        const cLabel = companions ? dict.quizValues[companions] : null;
+        const sLabel = schedule ? dict.quizValues[schedule] : null;
+        const slLabel = sleep ? dict.quizValues[sleep] : null;
+
+        if (cLabel || sLabel || slLabel) {
+          quizFeedback.style.display = 'block';
+          if (cLabel && sLabel && slLabel) {
+            quizFeedback.textContent = dict.quizFullMatch(cLabel, sLabel);
+            echoProfile.textContent = dict.echoFull(cLabel, sLabel, slLabel);
+          } else {
+            quizFeedback.textContent = dict.quizPartial;
+            const parts = [cLabel, sLabel, slLabel].filter(Boolean);
+            echoProfile.textContent = parts.join(' / ');
+          }
+        } else {
+          quizFeedback.style.display = 'none';
+          echoProfile.textContent = dict.echoDefault;
+        }
+      }
+
+      // ---------- Section 3: Floor Plan & Hollow Wall ----------
+      const bpRooms = document.querySelectorAll('.bp-room');
+      const bpTitle = document.getElementById('bp-detail-title');
+      const bpDesc = document.getElementById('bp-detail-desc');
+      const knockBtn = document.getElementById('knock-btn');
+      const knockResult = document.getElementById('knock-result');
+      const thermalBtn = document.getElementById('thermal-btn');
+      const bpVoid = document.getElementById('bp-void');
+      const areaDiffNote = document.getElementById('area-diff-note');
+
+      function updateBlueprintDetail() {
+        const info = t().bpData[state.activeBp];
+        bpTitle.textContent = info.title;
+        bpDesc.textContent = info.desc;
+        knockBtn.style.display = state.activeBp === 'void' ? 'inline-block' : 'none';
+        if (state.activeBp !== 'void') {
+          knockResult.textContent = '';
+        } else {
+          updateKnockUI();
+        }
+      }
+
+      function updateThermalUI() {
+        const dict = t();
+        bpVoid.classList.toggle('thermal', state.thermal);
+        thermalBtn.textContent = state.thermal ? dict.thermalDisable : dict.thermalEnable;
+        if (state.thermal) {
+          bpVoid.innerHTML = dict.bpVoidThermalHtml;
+          areaDiffNote.innerHTML = dict.areaDiffThermalHtml;
+        } else {
+          bpVoid.innerHTML = dict.bpVoidNormalHtml;
+          areaDiffNote.textContent = dict.areaDiffNormal;
+        }
+      }
+
+      function updateKnockUI() {
+        const dict = t();
+        if (state.activeBp !== 'void' || state.knockState === 'idle') {
+          knockResult.textContent = '';
+        } else if (state.knockState === 'hollow') {
+          knockResult.textContent = dict.knockHollow;
+        } else if (state.knockState === 'knockback') {
+          knockResult.textContent = dict.knockBack;
+        }
+      }
+
+      bpRooms.forEach(room => {
+        room.addEventListener('click', () => {
+          bpRooms.forEach(r => r.classList.remove('active'));
+          room.classList.add('active');
+          state.activeBp = room.dataset.bp;
+          updateBlueprintDetail();
+        });
+      });
+
+      thermalBtn.addEventListener('click', () => {
+        state.thermal = !state.thermal;
+        updateThermalUI();
+      });
+
+      knockBtn.addEventListener('click', () => {
+        initAudio();
+        if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+        state.knockCount++;
+        state.knockState = 'hollow';
+        // User knocks twice
+        if (state.audioEnabled) {
+          playKnock(125, 0);
+          playKnock(120, 0.18);
+        }
+        updateKnockUI();
+
+        // Something knocks back from inside
+        setTimeout(() => {
+          if (state.audioEnabled) {
+            playKnock(82, 0);
+            playKnock(80, 0.22);
+            playKnock(78, 0.44);
+          }
+          document.body.classList.add('shake');
+          setTimeout(() => document.body.classList.remove('shake'), 350);
+          state.knockState = 'knockback';
+          updateKnockUI();
+        }, 900);
+      });
+
+      // ---------- Section 4: Rules Checkboxes ----------
+      document.querySelectorAll('.rule-check').forEach((cb, idx) => {
+        cb.addEventListener('change', () => {
+          const parent = cb.closest('.rule-item');
+          parent.classList.toggle('checked', cb.checked);
+          if (cb.checked && idx >= 2) {
+            document.body.classList.add('shake');
+            setTimeout(() => document.body.classList.remove('shake'), 320);
+            if (state.audioEnabled) playStaticBurst(0.08);
+          }
+        });
+      });
+
+      // ---------- Section 5: Expand Hidden Reviews ----------
+      const expandBtn = document.getElementById('expand-reviews-btn');
+      const hiddenReviews = document.getElementById('hidden-reviews');
+
+      function updateReviewsBtn() {
+        const dict = t();
+        expandBtn.textContent = state.reviewsOpen ? dict.expandReviewsOpen : dict.expandReviewsClosed;
+      }
+
+      expandBtn.addEventListener('click', () => {
+        state.reviewsOpen = hiddenReviews.classList.toggle('open');
+        updateReviewsBtn();
+      });
+
+      // ---------- Section 6: Live CCTV & Flashlight ----------
+      const cctvBox = document.getElementById('cctv-box');
+      const cctvCanvas = document.getElementById('cctv-canvas');
+      const cCtx = cctvCanvas.getContext('2d');
+      const flashBtn = document.getElementById('flashlight-btn');
+      const cctvStatus = document.getElementById('cctv-status');
+      const liveClock = document.getElementById('live-clock');
+
+      function updateClock() {
+        const now = new Date();
+        const pad = n => String(n).padStart(2, '0');
+        liveClock.textContent =
+          `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} ` +
+          `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+      }
+      setInterval(updateClock, 1000);
+      updateClock();
+
+      function updateCCTVUI() {
+        const dict = t();
+        flashBtn.textContent = state.flashlight ? dict.flashOnBtn : dict.flashOffBtn;
+        if (state.cctvPhase === 'seen') {
+          cctvStatus.innerHTML = dict.cctvStatusSeenHtml;
+        } else if (state.cctvPhase === 'gone') {
+          cctvStatus.innerHTML = dict.cctvStatusGoneHtml;
+        } else if (state.flashlight) {
+          cctvStatus.textContent = dict.cctvStatusFlash;
+        } else {
+          cctvStatus.textContent = dict.cctvStatusDefault;
+        }
+      }
+
+      flashBtn.addEventListener('click', () => {
+        state.flashlight = !state.flashlight;
+        if (!state.entitySeen && !state.entityGone) {
+          state.cctvPhase = state.flashlight ? 'flashlight' : 'default';
+        }
+        updateCCTVUI();
+        drawCCTV();
+      });
+
+      cctvBox.addEventListener('mousemove', e => {
+        const rect = cctvBox.getBoundingClientRect();
+        state.mouseX = ((e.clientX - rect.left) / rect.width) * cctvCanvas.width;
+        state.mouseY = ((e.clientY - rect.top) / rect.height) * cctvCanvas.height;
+
+        if (state.flashlight && !state.entitySeen && !state.entityGone) {
+          // Entity stands near x=605, y=180
+          const dist = Math.hypot(state.mouseX - 605, state.mouseY - 180);
+          if (dist < 110) {
+            state.entitySeen = true;
+            state.cctvPhase = 'seen';
+            updateCCTVUI();
+            if (state.audioEnabled) playStaticBurst(0.18);
+
+            setTimeout(() => {
+              state.glitching = true;
+              drawCCTV();
+              setTimeout(() => {
+                state.glitching = false;
+                state.entityGone = true;
+                state.cctvPhase = 'gone';
+                updateCCTVUI();
+                drawCCTV();
+              }, 420);
+            }, 750);
+          }
+        }
+        drawCCTV();
+      });
+
+      function drawCCTV() {
+        const w = cctvCanvas.width;
+        const h = cctvCanvas.height;
+        cCtx.fillStyle = '#040507';
+        cCtx.fillRect(0, 0, w, h);
+
+        if (state.glitching) {
+          for (let i = 0; i < 45; i++) {
+            cCtx.fillStyle = Math.random() > 0.5 ? 'rgba(255,255,255,0.22)' : 'rgba(180,30,30,0.25)';
+            cCtx.fillRect(0, Math.random() * h, w, Math.random() * 14 + 2);
+          }
+          return;
+        }
+
+        // Draw dark room geometry
+        cCtx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+        cCtx.lineWidth = 2;
+        cCtx.strokeRect(540, 65, 145, 285); // Wardrobe frame
+
+        // If flashlight on, mask with radial light
+        if (state.flashlight) {
+          cCtx.save();
+          cCtx.beginPath();
+          cCtx.arc(state.mouseX, state.mouseY, 130, 0, Math.PI * 2);
+          cCtx.clip();
+
+          // Lit room inside beam
+          cCtx.fillStyle = '#181920';
+          cCtx.fillRect(0, 0, w, h);
+          cCtx.fillStyle = '#101116';
+          cCtx.fillRect(0, h * 0.72, w, h * 0.28);
+
+          // Wardrobe
+          cCtx.fillStyle = '#22242c';
+          cCtx.fillRect(540, 65, 145, 285);
+          cCtx.fillStyle = '#030305';
+          cCtx.fillRect(540, 65, state.entityGone ? 95 : 42, 285);
+
+          // Tall unnaturally thin silhouette with tilted head
+          if (!state.entityGone) {
+            cCtx.fillStyle = '#050507';
+            // Torso
+            cCtx.fillRect(584, 142, 42, 208);
+            // Tilted head
+            cCtx.save();
+            cCtx.translate(605, 118);
+            cCtx.rotate(0.32);
+            cCtx.beginPath();
+            cCtx.ellipse(0, 0, 18, 24, 0, 0, Math.PI * 2);
+            cCtx.fill();
+            // Pale pinpoint eyes
+            cCtx.fillStyle = '#f3f4f6';
+            cCtx.beginPath();
+            cCtx.arc(-6, -3, 2.3, 0, Math.PI * 2);
+            cCtx.arc(6, -1, 2.3, 0, Math.PI * 2);
+            cCtx.fill();
+            cCtx.restore();
+          }
+
+          // Flashlight soft rim
+          const beam = cCtx.createRadialGradient(state.mouseX, state.mouseY, 10, state.mouseX, state.mouseY, 130);
+          beam.addColorStop(0, 'rgba(255,255,230,0.12)');
+          beam.addColorStop(1, 'rgba(0,0,0,0.88)');
+          cCtx.fillStyle = beam;
+          cCtx.fillRect(0, 0, w, h);
+          cCtx.restore();
+        }
+      }
+      drawCCTV();
+
+      // ---------- Section 7: Final Climax & Retroactive Corruption ----------
+      const finalBtn = document.getElementById('final-btn');
+      const finalReveal = document.getElementById('final-reveal');
+      const flashOverlay = document.getElementById('flash-overlay');
+
+      finalBtn.addEventListener('click', () => {
+        initAudio();
+        if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+        if (state.audioEnabled) {
+          playStaticBurst(0.2);
+          playKnock(65, 0.3);
+        }
+
+        flashOverlay.style.opacity = '0.9';
+        setTimeout(() => {
+          flashOverlay.style.opacity = '0';
+        }, 140);
+
+        finalBtn.style.display = 'none';
+        finalReveal.classList.add('active');
+        state.truthRevealed = true;
+        document.body.classList.add('truth-revealed');
+
+        // Corrupt the "normal" top sections retroactively
+        updateHeroDynamicText();
+        updateRoomText();
+        drawRoom();
+        onScroll();
+      });
+
+      // ---------- Floating Chat Toggle ----------
+      const chatPill = document.getElementById('chat-pill');
+      const chatBox = document.getElementById('chat-box');
+      chatPill.addEventListener('click', () => {
+        chatBox.classList.toggle('open');
+      });
+
+      // ---------- One-Click Language Toggle (EN / ZH) ----------
+      const langToggle = document.getElementById('lang-toggle');
+      const langLabel = document.getElementById('lang-label');
+
+      function applyLanguage() {
+        const dict = t();
+        document.documentElement.lang = state.lang === 'zh' ? 'zh-CN' : 'en';
+        langLabel.textContent = dict.langSwitchLabel;
+
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const key = el.dataset.i18n;
+          if (dict[key] !== undefined) {
+            el.textContent = dict[key];
+          }
+        });
+
+        document.querySelectorAll('[data-i18n-html]').forEach(el => {
+          const key = el.dataset.i18nHtml;
+          if (dict[key] !== undefined) {
+            el.innerHTML = dict[key];
+          }
+        });
+
+        updateHeroDynamicText();
+        updateRoomText();
+        updateQuizFeedback();
+        updateBlueprintDetail();
+        updateThermalUI();
+        updateReviewsBtn();
+        updateCCTVUI();
+        onScroll();
+      }
+
+      langToggle.addEventListener('click', () => {
+        state.lang = state.lang === 'en' ? 'zh' : 'en';
+        applyLanguage();
+      });
+
+      // Initial render
+      applyLanguage();
+      drawRoom();
+    })();
+  </script>
+</body>
+</html>
